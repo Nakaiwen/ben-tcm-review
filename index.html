@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ben 的學士後中醫複習百子櫃</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#211d17">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="favicon-64.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="複習百子櫃">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#efe9db; --paper2:#e6dfcd; --ink:#211d17; --ink2:#4a4237;
+  --line:#cabfa4; --line2:#d8cfb8; --gold:#8a6d3b;
+  --seal:#b5321f;
+  --g-bio:#4f6f52; --g-chem:#9a5b34; --g-eng:#3c5878; --g-cn:#a23a3a;
+  --shadow:0 1px 0 rgba(255,255,255,.5),0 2px 8px rgba(50,40,25,.10);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--paper);
+  background-image:radial-gradient(rgba(120,100,60,.045) 1px, transparent 1px);
+  background-size:5px 5px;
+  color:var(--ink);
+  font-family:"Noto Sans TC","PingFang TC","Heiti TC","Microsoft JhengHei",sans-serif;
+  -webkit-font-smoothing:antialiased;line-height:1.5;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:clamp(18px,4vw,44px) clamp(14px,4vw,32px) 80px}
+
+/* 頁首 */
+.masthead{position:relative;border-bottom:2px solid var(--ink);padding-bottom:22px;margin-bottom:8px}
+.eyebrow{font-family:"Noto Serif TC",serif;letter-spacing:.5em;font-size:12px;color:var(--gold);text-indent:.5em;margin-bottom:10px}
+.title{font-family:"Noto Serif TC","Songti TC",serif;font-weight:900;font-size:clamp(30px,7vw,52px);line-height:1.05;letter-spacing:.02em;margin:0}
+.title .seal-char{color:var(--seal)}
+.subtitle{font-family:"Noto Serif TC",serif;color:var(--ink2);margin-top:12px;font-size:clamp(14px,2.4vw,17px);line-height:1.7;max-width:60ch}
+.stamp{position:absolute;top:0;right:0;width:74px;height:74px;border:2px solid var(--seal);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--seal);font-family:"Noto Serif TC",serif;font-weight:900;font-size:13px;line-height:1.15;text-align:center;transform:rotate(-6deg);opacity:.9;box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px var(--seal)}
+@media(max-width:560px){.stamp{position:static;margin:14px 0 0;transform:rotate(-3deg)}}
+
+/* 總覽：四科計量條 */
+.overview{margin:26px 0 22px;padding:20px 22px;background:linear-gradient(#f6f1e6,#eee7d6);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.ov-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.ov-label{font-family:"Noto Serif TC",serif;font-weight:700;font-size:15px;letter-spacing:.08em}
+.ov-count{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(20px,4.6vw,27px)}
+.ov-count small{font-size:.5em;font-weight:500;color:var(--ink2);letter-spacing:.05em}
+.ov-tracks{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 26px}
+@media(max-width:560px){.ov-tracks{grid-template-columns:1fr;gap:12px}}
+.ovt-head{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+.ovt-dot{width:11px;height:11px;border-radius:3px;flex:none;transform:translateY(1px)}
+.ovt-name{font-family:"Noto Serif TC",serif;font-weight:700;font-size:14px;letter-spacing:.06em}
+.ovt-frac{margin-left:auto;font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.ovt-frac b{color:var(--ink);font-weight:700}
+.ovt-bar{height:10px;border-radius:6px;background:#ddd3bc;overflow:hidden;box-shadow:inset 0 1px 2px rgba(80,60,30,.22)}
+.ovt-fill{height:100%;width:0;border-radius:6px;transition:width .7s cubic-bezier(.3,.9,.3,1)}
+.o-bio .ovt-dot,.o-bio .ovt-fill{background:var(--g-bio)}
+.o-chem .ovt-dot,.o-chem .ovt-fill{background:var(--g-chem)}
+.o-eng .ovt-dot,.o-eng .ovt-fill{background:var(--g-eng)}
+.o-cn .ovt-dot,.o-cn .ovt-fill{background:var(--g-cn)}
+.ov-meta{margin-top:18px;padding-top:14px;border-top:1px solid var(--line2);font-size:12.5px;color:var(--ink2);display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-variant-numeric:tabular-nums}
+.ov-meta b{color:var(--ink);font-weight:700}
+.now-chip{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:var(--paper);font-size:12px;padding:3px 10px;border-radius:20px;letter-spacing:.04em}
+.now-chip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--seal);box-shadow:0 0 0 3px rgba(181,50,31,.3)}
+
+/* 切換頁籤 */
+.tabs{display:inline-flex;background:#e4dcc7;border:1px solid var(--line);border-radius:10px;padding:4px;gap:4px;margin:6px 0 22px}
+.tab{font-family:"Noto Serif TC",serif;font-weight:700;font-size:14px;letter-spacing:.06em;border:none;background:transparent;color:var(--ink2);padding:7px 18px;border-radius:7px;cursor:pointer;transition:all .18s}
+.tab.active{background:var(--ink);color:var(--paper);box-shadow:var(--shadow)}
+.tab:not(.active):hover{color:var(--ink)}
+
+/* 群組 */
+.group{margin:0 0 10px}
+.group-head{display:flex;align-items:center;gap:12px;margin:26px 0 14px}
+.group-tag{font-family:"Noto Serif TC",serif;font-weight:900;font-size:22px;color:#fff;width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);flex:none}
+.group-name{font-family:"Noto Serif TC",serif;font-weight:700;font-size:19px;letter-spacing:.06em}
+.group-sub{font-size:12px;color:var(--ink2);margin-left:auto;font-variant-numeric:tabular-nums}
+.g-bio .group-tag{background:var(--g-bio)} .g-chem .group-tag{background:var(--g-chem)}
+.g-eng .group-tag{background:var(--g-eng)} .g-cn .group-tag{background:var(--g-cn)}
+
+/* 科目卡 */
+.track{background:#f5f0e4;border:1px solid var(--line2);border-radius:14px;padding:16px 16px 18px;margin-bottom:14px;box-shadow:var(--shadow)}
+.tk-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.tk-name{font-family:"Noto Serif TC",serif;font-weight:700;font-size:16px}
+.tk-note{font-size:11.5px;color:var(--gold);border:1px solid var(--line);border-radius:20px;padding:1px 9px;background:#faf6ec}
+.tk-frac{margin-left:auto;font-family:"Noto Serif TC",serif;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;color:var(--ink2)}
+.tk-frac b{color:var(--ink)}
+.tk-bar{height:7px;border-radius:5px;background:#ddd3bc;overflow:hidden;margin:9px 0 14px;box-shadow:inset 0 1px 2px rgba(80,60,30,.22)}
+.tk-fill{height:100%;width:0;border-radius:5px;transition:width .6s cubic-bezier(.3,.9,.3,1)}
+.g-bio .tk-fill{background:var(--g-bio)} .g-chem .tk-fill{background:var(--g-chem)}
+.g-eng .tk-fill{background:var(--g-eng)} .g-cn .tk-fill{background:var(--g-cn)}
+
+/* 百子櫃格 */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:7px}
+.cell{position:relative;border:1px solid var(--line);border-radius:8px;background:#fbf8f0;padding:7px 8px 8px;cursor:pointer;text-align:left;font-family:inherit;color:var(--ink);transition:transform .12s ease,background .2s ease,border-color .2s ease;-webkit-tap-highlight-color:transparent;overflow:hidden}
+.cell:hover{transform:translateY(-1px);border-color:var(--gold)}
+.cell:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.cell .wk{font-size:10px;color:var(--ink2);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.cell .lb{font-family:"Noto Serif TC",serif;font-weight:700;font-size:14px;margin-top:2px;line-height:1.25}
+.cell .dt{font-size:10px;color:var(--gold);margin-top:3px;font-variant-numeric:tabular-nums}
+.cell.done{background:#e7ddc4;border-color:var(--line)}
+.cell.done .lb,.cell.done .wk,.cell.done .dt{opacity:.55}
+.cell.done::after{content:"✓";position:absolute;top:5px;right:6px;color:var(--seal);font-weight:900;font-size:16px;font-family:"Noto Serif TC",serif;animation:stamp .35s cubic-bezier(.2,1.3,.4,1)}
+@keyframes stamp{0%{transform:scale(1.9) rotate(-14deg);opacity:0}60%{transform:scale(.86) rotate(4deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+.cell.now{border-color:var(--seal);box-shadow:0 0 0 2px rgba(181,50,31,.28)}
+.cell.now .wk::before{content:"本週 · ";color:var(--seal);font-weight:700}
+
+/* 本週總覽 */
+#weekView[hidden]{display:none}
+.week-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:1.5px solid var(--ink);padding-bottom:12px;margin-bottom:8px}
+.week-title{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(20px,4.6vw,28px)}
+.week-title .wd{color:var(--gold);font-weight:700;font-size:.6em;margin-left:8px;letter-spacing:.02em}
+.week-status{margin-left:auto;font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.week-status b{color:var(--seal);font-weight:700}
+.week-hint{background:#faf6ec;border:1px dashed var(--line);border-radius:12px;padding:16px 18px;color:var(--ink2);font-size:14px;line-height:1.7;font-family:"Noto Serif TC",serif}
+.wg{margin:20px 0}
+.wg-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.wg-tag{font-family:"Noto Serif TC",serif;font-weight:900;font-size:15px;color:#fff;width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex:none}
+.wg-name{font-family:"Noto Serif TC",serif;font-weight:700;font-size:15px;letter-spacing:.05em}
+.wg.g-bio .wg-tag{background:var(--g-bio)} .wg.g-chem .wg-tag{background:var(--g-chem)}
+.wg.g-eng .wg-tag{background:var(--g-eng)} .wg.g-cn .wg-tag{background:var(--g-cn)}
+.week-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:9px}
+.wcell{position:relative;border:1px solid var(--line);border-radius:10px;background:#fbf8f0;padding:12px 14px;cursor:pointer;text-align:left;font-family:inherit;color:var(--ink);transition:transform .12s,background .2s,border-color .2s;-webkit-tap-highlight-color:transparent}
+.wcell:hover{transform:translateY(-1px);border-color:var(--gold)}
+.wcell:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.wcell .wsub{font-size:11.5px;color:var(--ink2)}
+.wcell .wlb{font-family:"Noto Serif TC",serif;font-weight:700;font-size:17px;margin-top:3px}
+.wcell .wdt{font-size:11px;color:var(--gold);margin-top:2px;font-variant-numeric:tabular-nums}
+.wcell .wtick{position:absolute;top:10px;right:12px;width:22px;height:22px;border:1.5px solid var(--line);border-radius:6px;display:flex;align-items:center;justify-content:center;color:transparent;font-weight:900;font-family:"Noto Serif TC",serif}
+.wcell.done{background:#e7ddc4}
+.wcell.done .wsub,.wcell.done .wlb{opacity:.6}
+.wcell.done .wtick{border-color:var(--seal);color:var(--seal);animation:stamp .35s cubic-bezier(.2,1.3,.4,1)}
+.wcell.done .wtick::before{content:"✓"}
+
+/* 工具列 */
+.toolbar{position:sticky;bottom:0;margin:34px -14px -80px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(239,233,219,.92);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap;z-index:20}
+.btn{font-family:"Noto Serif TC",serif;font-weight:700;font-size:13px;border:1px solid var(--ink2);background:#faf6ec;color:var(--ink);padding:8px 14px;border-radius:8px;cursor:pointer;transition:background .15s}
+.btn:hover{background:#fff}
+.btn.warn{border-color:var(--seal);color:var(--seal)}
+.tb-note{font-size:11.5px;color:var(--ink2);margin-left:auto;max-width:44ch}
+.foot{margin-top:30px;font-size:11.5px;color:var(--ink2);line-height:1.8;border-top:1px solid var(--line);padding-top:16px}
+.foot b{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="eyebrow">學士後中醫 · 複習脈案</div>
+    <h1 class="title">Ben 的複習<span class="seal-char">百子櫃</span></h1>
+    <div class="stamp">按週<br>抓藥</div>
+    <p class="subtitle">四科複習化作一格格藥屜，每唸完一週便蓋上一印。從 2026&nbsp;/&nbsp;7&nbsp;/&nbsp;20（週一）起跑，行至 2027&nbsp;/&nbsp;6&nbsp;/&nbsp;20，全櫃 48 週、共 180 屜齊備。</p>
+  </header>
+
+  <section class="overview">
+    <div class="ov-top">
+      <span class="ov-label">四科複習進度</span>
+      <span class="ov-count"><span id="ovDone">0</span><small> / 180 屜齊備</small></span>
+    </div>
+    <div class="ov-tracks" id="ovTracks"></div>
+    <div class="ov-meta">
+      <span id="ovNow" class="now-chip">尚未起跑</span>
+      <span><b id="ovPct">0%</b> 全櫃已蓋印</span>
+      <span>起 2026/7/20　訖 2027/6/20</span>
+    </div>
+  </section>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-view="week" role="tab" aria-selected="true">本週總覽</button>
+    <button class="tab" data-view="cabinet" role="tab" aria-selected="false">百子櫃</button>
+  </div>
+
+  <main id="board" hidden></main>
+  <section id="weekView"></section>
+
+  <div class="foot">
+    <b>怎麼用：</b>點一格藥屜即蓋印為「已複習」，再點一下可取消。進度自動存在這台裝置的瀏覽器裡，關掉再開仍在。<br>
+    <b>兩種看法：</b>「百子櫃」看全局各科整櫃；「本週總覽」只聚焦這一週跨四科要唸的功課，兩邊勾選即時同步。<br>
+    <b>排程備註：</b>天堂秘笈接有機化學、英文文法接英文單字、課綱精選接大學國文選、全真模擬考接實力測驗；實力測驗自 8/3 那週起。國定假日以政府公告為準，唸讀進度不因假日調整。
+  </div>
+
+  <div class="toolbar">
+    <button class="btn" id="installBtn" hidden>安裝 App</button>
+    <button class="btn" id="exportBtn">匯出進度</button>
+    <button class="btn warn" id="resetBtn">全部重置</button>
+    <span class="tb-note">進度僅存於本機瀏覽器；換裝置或清快取會消失，可先「匯出進度」留底。</span>
+  </div>
+</div>
+
+<script>
+const PLAN = {"tracks":[{"id":"A","group":"生物","name":"生物 Campbell","unit":"章","total":56,"done_note":"已看完第6章","start":1,"cells":[{"w":1,"date":"7/20–7/26","label":"第7–8章"},{"w":2,"date":"7/27–8/2","label":"第9–10章"},{"w":3,"date":"8/3–8/9","label":"第11–12章"},{"w":4,"date":"8/10–8/16","label":"第13–14章"},{"w":5,"date":"8/17–8/23","label":"第15–16章"},{"w":6,"date":"8/24–8/30","label":"第17–18章"},{"w":7,"date":"8/31–9/6","label":"第19–20章"},{"w":8,"date":"9/7–9/13","label":"第21–22章"},{"w":9,"date":"9/14–9/20","label":"第23–24章"},{"w":10,"date":"9/21–9/27","label":"第25–26章"},{"w":11,"date":"9/28–10/4","label":"第27–28章"},{"w":12,"date":"10/5–10/11","label":"第29–30章"},{"w":13,"date":"10/12–10/18","label":"第31–32章"},{"w":14,"date":"10/19–10/25","label":"第33–34章"},{"w":15,"date":"10/26–11/1","label":"第35–36章"},{"w":16,"date":"11/2–11/8","label":"第37–38章"},{"w":17,"date":"11/9–11/15","label":"第39–40章"},{"w":18,"date":"11/16–11/22","label":"第41–42章"},{"w":19,"date":"11/23–11/29","label":"第43–44章"},{"w":20,"date":"11/30–12/6","label":"第45–46章"},{"w":21,"date":"12/7–12/13","label":"第47–48章"},{"w":22,"date":"12/14–12/20","label":"第49–50章"},{"w":23,"date":"12/21–12/27","label":"第51–52章"},{"w":24,"date":"12/28–1/3","label":"第53–54章"},{"w":25,"date":"1/4–1/10","label":"第55–56章"}]},{"id":"B","group":"化學","name":"普通化學","unit":"章","total":13,"done_note":"","start":1,"cells":[{"w":1,"date":"7/20–7/26","label":"第1章"},{"w":2,"date":"7/27–8/2","label":"第2章"},{"w":3,"date":"8/3–8/9","label":"第3章"},{"w":4,"date":"8/10–8/16","label":"第4章"},{"w":5,"date":"8/17–8/23","label":"第5章"},{"w":6,"date":"8/24–8/30","label":"第6章"},{"w":7,"date":"8/31–9/6","label":"第7章"},{"w":8,"date":"9/7–9/13","label":"第8章"},{"w":9,"date":"9/14–9/20","label":"第9章"},{"w":10,"date":"9/21–9/27","label":"第10章"},{"w":11,"date":"9/28–10/4","label":"第11章"},{"w":12,"date":"10/5–10/11","label":"第12章"},{"w":13,"date":"10/12–10/18","label":"第13章"}]},{"id":"C1","group":"化學","name":"有機化學","unit":"章","total":14,"done_note":"已看完第11章","start":1,"cells":[{"w":1,"date":"7/20–7/26","label":"第12章"},{"w":2,"date":"7/27–8/2","label":"第13章"},{"w":3,"date":"8/3–8/9","label":"第14章"}]},{"id":"C2","group":"化學","name":"有機化學 天堂秘笈","unit":"章","total":21,"done_note":"接續有機化學之後","start":4,"cells":[{"w":4,"date":"8/10–8/16","label":"第1–2章"},{"w":5,"date":"8/17–8/23","label":"第3–4章"},{"w":6,"date":"8/24–8/30","label":"第5–6章"},{"w":7,"date":"8/31–9/6","label":"第7–8章"},{"w":8,"date":"9/7–9/13","label":"第9–10章"},{"w":9,"date":"9/14–9/20","label":"第11–12章"},{"w":10,"date":"9/21–9/27","label":"第13–14章"},{"w":11,"date":"9/28–10/4","label":"第15–16章"},{"w":12,"date":"10/5–10/11","label":"第17–18章"},{"w":13,"date":"10/12–10/18","label":"第19–20章"},{"w":14,"date":"10/19–10/25","label":"第21章"}]},{"id":"D1","group":"英文","name":"英文單字","unit":"頁","total":261,"done_note":"已看完第42頁","start":1,"cells":[{"w":1,"date":"7/20–7/26","label":"p.43–52"},{"w":2,"date":"7/27–8/2","label":"p.53–62"},{"w":3,"date":"8/3–8/9","label":"p.63–72"},{"w":4,"date":"8/10–8/16","label":"p.73–82"},{"w":5,"date":"8/17–8/23","label":"p.83–92"},{"w":6,"date":"8/24–8/30","label":"p.93–102"},{"w":7,"date":"8/31–9/6","label":"p.103–112"},{"w":8,"date":"9/7–9/13","label":"p.113–122"},{"w":9,"date":"9/14–9/20","label":"p.123–132"},{"w":10,"date":"9/21–9/27","label":"p.133–142"},{"w":11,"date":"9/28–10/4","label":"p.143–152"},{"w":12,"date":"10/5–10/11","label":"p.153–162"},{"w":13,"date":"10/12–10/18","label":"p.163–172"},{"w":14,"date":"10/19–10/25","label":"p.173–182"},{"w":15,"date":"10/26–11/1","label":"p.183–192"},{"w":16,"date":"11/2–11/8","label":"p.193–202"},{"w":17,"date":"11/9–11/15","label":"p.203–212"},{"w":18,"date":"11/16–11/22","label":"p.213–222"},{"w":19,"date":"11/23–11/29","label":"p.223–232"},{"w":20,"date":"11/30–12/6","label":"p.233–242"},{"w":21,"date":"12/7–12/13","label":"p.243–252"},{"w":22,"date":"12/14–12/20","label":"p.253–261"}]},{"id":"D2","group":"英文","name":"英文文法","unit":"章","total":25,"done_note":"接續英文單字之後","start":23,"cells":[{"w":23,"date":"12/21–12/27","label":"第1–2章"},{"w":24,"date":"12/28–1/3","label":"第3–4章"},{"w":25,"date":"1/4–1/10","label":"第5–6章"},{"w":26,"date":"1/11–1/17","label":"第7–8章"},{"w":27,"date":"1/18–1/24","label":"第9–10章"},{"w":28,"date":"1/25–1/31","label":"第11–12章"},{"w":29,"date":"2/1–2/7","label":"第13–14章"},{"w":30,"date":"2/8–2/14","label":"第15–16章"},{"w":31,"date":"2/15–2/21","label":"第17–18章"},{"w":32,"date":"2/22–2/28","label":"第19–20章"},{"w":33,"date":"3/1–3/7","label":"第21–22章"},{"w":34,"date":"3/8–3/14","label":"第23–24章"},{"w":35,"date":"3/15–3/21","label":"第25章"}]},{"id":"E1","group":"國文","name":"國文 · 小學狂練功","unit":"頁","total":100,"done_note":"","start":1,"cells":[{"w":1,"date":"7/20–7/26","label":"p.1–10"},{"w":2,"date":"7/27–8/2","label":"p.11–20"},{"w":3,"date":"8/3–8/9","label":"p.21–30"},{"w":4,"date":"8/10–8/16","label":"p.31–40"},{"w":5,"date":"8/17–8/23","label":"p.41–50"},{"w":6,"date":"8/24–8/30","label":"p.51–60"},{"w":7,"date":"8/31–9/6","label":"p.61–70"},{"w":8,"date":"9/7–9/13","label":"p.71–80"},{"w":9,"date":"9/14–9/20","label":"p.81–90"},{"w":10,"date":"9/21–9/27","label":"p.91–100"}]},{"id":"E2","group":"國文","name":"國文 · 大學國文選","unit":"課","total":25,"done_note":"","start":1,"cells":[{"w":1,"date":"7/20–7/26","label":"第1課"},{"w":2,"date":"7/27–8/2","label":"第2課"},{"w":3,"date":"8/3–8/9","label":"第3課"},{"w":4,"date":"8/10–8/16","label":"第4課"},{"w":5,"date":"8/17–8/23","label":"第5課"},{"w":6,"date":"8/24–8/30","label":"第6課"},{"w":7,"date":"8/31–9/6","label":"第7課"},{"w":8,"date":"9/7–9/13","label":"第8課"},{"w":9,"date":"9/14–9/20","label":"第9課"},{"w":10,"date":"9/21–9/27","label":"第10課"},{"w":11,"date":"9/28–10/4","label":"第11課"},{"w":12,"date":"10/5–10/11","label":"第12課"},{"w":13,"date":"10/12–10/18","label":"第13課"},{"w":14,"date":"10/19–10/25","label":"第14課"},{"w":15,"date":"10/26–11/1","label":"第15課"},{"w":16,"date":"11/2–11/8","label":"第16課"},{"w":17,"date":"11/9–11/15","label":"第17課"},{"w":18,"date":"11/16–11/22","label":"第18課"},{"w":19,"date":"11/23–11/29","label":"第19課"},{"w":20,"date":"11/30–12/6","label":"第20課"},{"w":21,"date":"12/7–12/13","label":"第21課"},{"w":22,"date":"12/14–12/20","label":"第22課"},{"w":23,"date":"12/21–12/27","label":"第23課"},{"w":24,"date":"12/28–1/3","label":"第24課"},{"w":25,"date":"1/4–1/10","label":"第25課"}]},{"id":"E3","group":"國文","name":"國文 · 課綱精選","unit":"課","total":12,"done_note":"接續大學國文選之後","start":26,"cells":[{"w":26,"date":"1/11–1/17","label":"第1課"},{"w":27,"date":"1/18–1/24","label":"第2課"},{"w":28,"date":"1/25–1/31","label":"第3課"},{"w":29,"date":"2/1–2/7","label":"第4課"},{"w":30,"date":"2/8–2/14","label":"第5課"},{"w":31,"date":"2/15–2/21","label":"第6課"},{"w":32,"date":"2/22–2/28","label":"第7課"},{"w":33,"date":"3/1–3/7","label":"第8課"},{"w":34,"date":"3/8–3/14","label":"第9課"},{"w":35,"date":"3/15–3/21","label":"第10課"},{"w":36,"date":"3/22–3/28","label":"第11課"},{"w":37,"date":"3/29–4/4","label":"第12課"}]},{"id":"E4","group":"國文","name":"國文 · 實力測驗","unit":"回","total":38,"done_note":"8/3 那週開始","start":3,"cells":[{"w":3,"date":"8/3–8/9","label":"第1回"},{"w":4,"date":"8/10–8/16","label":"第2回"},{"w":5,"date":"8/17–8/23","label":"第3回"},{"w":6,"date":"8/24–8/30","label":"第4回"},{"w":7,"date":"8/31–9/6","label":"第5回"},{"w":8,"date":"9/7–9/13","label":"第6回"},{"w":9,"date":"9/14–9/20","label":"第7回"},{"w":10,"date":"9/21–9/27","label":"第8回"},{"w":11,"date":"9/28–10/4","label":"第9回"},{"w":12,"date":"10/5–10/11","label":"第10回"},{"w":13,"date":"10/12–10/18","label":"第11回"},{"w":14,"date":"10/19–10/25","label":"第12回"},{"w":15,"date":"10/26–11/1","label":"第13回"},{"w":16,"date":"11/2–11/8","label":"第14回"},{"w":17,"date":"11/9–11/15","label":"第15回"},{"w":18,"date":"11/16–11/22","label":"第16回"},{"w":19,"date":"11/23–11/29","label":"第17回"},{"w":20,"date":"11/30–12/6","label":"第18回"},{"w":21,"date":"12/7–12/13","label":"第19回"},{"w":22,"date":"12/14–12/20","label":"第20回"},{"w":23,"date":"12/21–12/27","label":"第21回"},{"w":24,"date":"12/28–1/3","label":"第22回"},{"w":25,"date":"1/4–1/10","label":"第23回"},{"w":26,"date":"1/11–1/17","label":"第24回"},{"w":27,"date":"1/18–1/24","label":"第25回"},{"w":28,"date":"1/25–1/31","label":"第26回"},{"w":29,"date":"2/1–2/7","label":"第27回"},{"w":30,"date":"2/8–2/14","label":"第28回"},{"w":31,"date":"2/15–2/21","label":"第29回"},{"w":32,"date":"2/22–2/28","label":"第30回"},{"w":33,"date":"3/1–3/7","label":"第31回"},{"w":34,"date":"3/8–3/14","label":"第32回"},{"w":35,"date":"3/15–3/21","label":"第33回"},{"w":36,"date":"3/22–3/28","label":"第34回"},{"w":37,"date":"3/29–4/4","label":"第35回"},{"w":38,"date":"4/5–4/11","label":"第36回"},{"w":39,"date":"4/12–4/18","label":"第37回"},{"w":40,"date":"4/19–4/25","label":"第38回"}]},{"id":"E5","group":"國文","name":"國文 · 全真模擬考","unit":"回","total":8,"done_note":"接續實力測驗之後","start":41,"cells":[{"w":41,"date":"4/26–5/2","label":"第18回"},{"w":42,"date":"5/3–5/9","label":"第19回"},{"w":43,"date":"5/10–5/16","label":"第20回"},{"w":44,"date":"5/17–5/23","label":"第21回"},{"w":45,"date":"5/24–5/30","label":"第22回"},{"w":46,"date":"5/31–6/6","label":"第23回"},{"w":47,"date":"6/7–6/13","label":"第24回"},{"w":48,"date":"6/14–6/20","label":"第25回"}]}],"total_cells":180};
+
+const GROUPS = [
+  {key:"生物", cls:"g-bio", ocls:"o-bio", tag:"生", name:"生物"},
+  {key:"化學", cls:"g-chem", ocls:"o-chem", tag:"化", name:"化學"},
+  {key:"英文", cls:"g-eng", ocls:"o-eng", tag:"英", name:"英文"},
+  {key:"國文", cls:"g-cn", ocls:"o-cn", tag:"國", name:"國文"},
+];
+const STORE_KEY = "ben_tcm_review_v1";
+const W1 = new Date(2026,6,20);
+
+function loadState(){try{return JSON.parse(localStorage.getItem(STORE_KEY))||{};}catch(e){return {};}}
+function saveState(s){try{localStorage.setItem(STORE_KEY,JSON.stringify(s));}catch(e){}}
+let state = loadState();
+
+function currentWeek(){
+  const now=new Date();now.setHours(0,0,0,0);
+  return Math.floor((now-W1)/(7*864e5))+1;
+}
+const CW = currentWeek();
+const DISPLAY_W = CW<1?1:(CW>48?48:CW); // 未起跑先預覽第1週
+const K=(tid,w)=>tid+"#"+w;
+const gInfo=k=>GROUPS.find(g=>g.key===k);
+
+/* ---- 總覽四科條 ---- */
+function buildOverview(){
+  const box=document.getElementById("ovTracks");
+  box.innerHTML=GROUPS.map(g=>`
+    <div class="ovt ${g.ocls}" data-ovg="${g.key}">
+      <div class="ovt-head"><span class="ovt-dot"></span>
+        <span class="ovt-name">${g.name}</span>
+        <span class="ovt-frac" data-ovfrac="${g.key}"></span></div>
+      <div class="ovt-bar"><div class="ovt-fill" data-ovfill="${g.key}"></div></div>
+    </div>`).join("");
+}
+function groupStat(key){
+  const gt=PLAN.tracks.filter(t=>t.group===key);
+  const total=gt.reduce((a,t)=>a+t.cells.length,0);
+  const done=gt.reduce((a,t)=>a+t.cells.filter(c=>state[K(t.id,c.w)]).length,0);
+  return {done,total};
+}
+
+/* ---- 百子櫃 ---- */
+function buildCabinet(){
+  const board=document.getElementById("board");
+  board.innerHTML="";
+  GROUPS.forEach(g=>{
+    const tracks=PLAN.tracks.filter(t=>t.group===g.key);
+    if(!tracks.length)return;
+    const sec=document.createElement("section");
+    sec.className="group "+g.cls;
+    sec.innerHTML=`<div class="group-head"><div class="group-tag">${g.tag}</div>
+        <div class="group-name">${g.name}</div>
+        <div class="group-sub" data-gsub="${g.key}"></div></div>`;
+    tracks.forEach(t=>{
+      const card=document.createElement("div");card.className="track";
+      const cells=t.cells.map(c=>{
+        const on=!!state[K(t.id,c.w)], now=(c.w===DISPLAY_W);
+        return `<button class="cell${on?' done':''}${now?' now':''}" data-tid="${t.id}" data-w="${c.w}" aria-pressed="${on}" aria-label="第${c.w}週 ${c.label} ${c.date}${on?' 已完成':''}">
+          <div class="wk">W${c.w}</div><div class="lb">${c.label}</div><div class="dt">${c.date}</div></button>`;
+      }).join("");
+      card.innerHTML=`<div class="tk-head"><span class="tk-name">${t.name}</span>
+          ${t.done_note?`<span class="tk-note">${t.done_note}</span>`:""}
+          <span class="tk-frac" data-frac="${t.id}"></span></div>
+        <div class="tk-bar"><div class="tk-fill" data-fill="${t.id}"></div></div>
+        <div class="grid">${cells}</div>`;
+      sec.appendChild(card);
+    });
+    document.getElementById("board").appendChild(sec);
+  });
+}
+
+/* ---- 本週總覽 ---- */
+function buildWeekView(){
+  const wv=document.getElementById("weekView");
+  const anchor=PLAN.tracks.map(t=>t.cells.find(c=>c.w===DISPLAY_W)).find(Boolean);
+  const dateStr=anchor?anchor.date:"";
+  const items=[]; // {group,track,cell}
+  PLAN.tracks.forEach(t=>{const c=t.cells.find(x=>x.w===DISPLAY_W); if(c) items.push({t,c});});
+  const total=items.length;
+  const done=items.filter(x=>state[K(x.t.id,x.c.w)]).length;
+  const preface = CW<1 ? `<div class="week-hint">下週一（7/20）正式起跑。先讓你看看<b>第 1 週</b>要唸的功課清單——屆時起跑後，這裡會自動跟著日曆走到當週。</div>` : "";
+  let body="";
+  GROUPS.forEach(g=>{
+    const gi=items.filter(x=>x.t.group===g.key);
+    if(!gi.length)return;
+    const cells=gi.map(({t,c})=>{
+      const on=!!state[K(t.id,c.w)];
+      return `<button class="wcell${on?' done':''}" data-tid="${t.id}" data-w="${c.w}" aria-pressed="${on}" aria-label="${t.name} ${c.label}${on?' 已完成':''}">
+        <div class="wsub">${t.name}</div><div class="wlb">${c.label}</div>
+        <div class="wdt">${c.date}</div><span class="wtick"></span></button>`;
+    }).join("");
+    body+=`<div class="wg ${g.cls}"><div class="wg-head"><div class="wg-tag">${g.tag}</div>
+      <div class="wg-name">${g.name}</div></div><div class="week-grid">${cells}</div></div>`;
+  });
+  if(!total) body=`<div class="week-hint">本週沒有排定的複習進度。</div>`;
+  wv.innerHTML=`<div class="week-head">
+      <div class="week-title">第 ${DISPLAY_W} 週<span class="wd">${dateStr}</span></div>
+      <div class="week-status" data-weekstat>本週 <b>${done}</b> / ${total} 屜完成</div>
+    </div>${preface}${body}`;
+}
+
+/* ---- 同步 & 統計 ---- */
+function syncCellDOM(tid,w,on){
+  document.querySelectorAll(`[data-tid="${tid}"][data-w="${w}"]`).forEach(el=>{
+    el.classList.toggle("done",on); el.setAttribute("aria-pressed",on?"true":"false");
+  });
+}
+function recalcAll(){
+  // 各科目條
+  PLAN.tracks.forEach(t=>{
+    const done=t.cells.filter(c=>state[K(t.id,c.w)]).length;
+    const pct=Math.round(done/t.cells.length*100);
+    const f=document.querySelector(`[data-fill="${t.id}"]`);
+    const fr=document.querySelector(`[data-frac="${t.id}"]`);
+    if(f)f.style.width=pct+"%";
+    if(fr)fr.innerHTML=`<b>${done}</b> / ${t.cells.length} ${t.unit}週`;
+  });
+  // 群組小計 + 總覽四科條
+  GROUPS.forEach(g=>{
+    const {done,total}=groupStat(g.key);
+    const pct=total?Math.round(done/total*100):0;
+    const sub=document.querySelector(`[data-gsub="${g.key}"]`);
+    if(sub)sub.textContent=`${done} / ${total} 屜`;
+    const of=document.querySelector(`[data-ovfill="${g.key}"]`);
+    const ofr=document.querySelector(`[data-ovfrac="${g.key}"]`);
+    if(of)of.style.width=pct+"%";
+    if(ofr)ofr.innerHTML=`<b>${done}</b> / ${total}　${pct}%`;
+  });
+  // 總數
+  const total=PLAN.total_cells;
+  const done=PLAN.tracks.reduce((a,t)=>a+t.cells.filter(c=>state[K(t.id,c.w)]).length,0);
+  const pct=total?Math.round(done/total*100):0;
+  document.getElementById("ovDone").textContent=done;
+  document.getElementById("ovPct").textContent=pct+"%";
+  const nowEl=document.getElementById("ovNow");
+  nowEl.textContent = CW<1?"第 1 週 7/20 起跑" : (CW>48?"全程已走完":"現正第 "+CW+" 週");
+  // 本週總覽狀態列
+  const ws=document.querySelector("[data-weekstat]");
+  if(ws){
+    const items=PLAN.tracks.map(t=>t.cells.find(c=>c.w===DISPLAY_W)&&{t,c:t.cells.find(c=>c.w===DISPLAY_W)}).filter(Boolean);
+    const wd=items.filter(x=>state[K(x.t.id,x.c.w)]).length;
+    ws.innerHTML=`本週 <b>${wd}</b> / ${items.length} 屜完成`;
+  }
+}
+
+function toggle(tid,w){
+  const k=K(tid,w);
+  const on=!state[k];
+  if(on)state[k]=1;else delete state[k];
+  saveState(state);
+  syncCellDOM(tid,w,on);
+  recalcAll();
+}
+function bindCells(root){
+  root.querySelectorAll("[data-tid]").forEach(btn=>{
+    btn.addEventListener("click",()=>toggle(btn.dataset.tid,+btn.dataset.w));
+  });
+}
+
+/* ---- 頁籤切換 ---- */
+document.querySelectorAll(".tab").forEach(tab=>{
+  tab.addEventListener("click",()=>{
+    document.querySelectorAll(".tab").forEach(t=>{t.classList.remove("active");t.setAttribute("aria-selected","false");});
+    tab.classList.add("active");tab.setAttribute("aria-selected","true");
+    const v=tab.dataset.view;
+    document.getElementById("board").hidden=(v!=="cabinet");
+    document.getElementById("weekView").hidden=(v!=="week");
+  });
+});
+
+document.getElementById("resetBtn").addEventListener("click",()=>{
+  if(confirm("確定清空所有勾選？此動作無法復原（建議先匯出進度留底）。")){
+    state={};saveState(state);
+    document.querySelectorAll("[data-tid]").forEach(el=>{el.classList.remove("done");el.setAttribute("aria-pressed","false");});
+    recalcAll();
+  }
+});
+document.getElementById("exportBtn").addEventListener("click",()=>{
+  const rows=[["科目","週次","日期","範圍","已完成"]];
+  PLAN.tracks.forEach(t=>t.cells.forEach(c=>rows.push([t.name,"W"+c.w,c.date,c.label,state[K(t.id,c.w)]?"是":""])));
+  const csv="\ufeff"+rows.map(r=>r.map(x=>`"${x}"`).join(",")).join("\r\n");
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+  a.download="ben_複習進度_"+new Date().toISOString().slice(0,10)+".csv";a.click();
+});
+
+/* ---- init ---- */
+buildOverview();
+buildCabinet();
+buildWeekView();
+bindCells(document);
+recalcAll();
+
+/* ---- PWA：Service Worker 註冊 ---- */
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});
+}
+/* ---- 安裝 App ---- */
+(function(){
+  const btn=document.getElementById('installBtn');
+  const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true;
+  let deferred=null;
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!standalone)btn.hidden=false;});
+  const isiOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  if(isiOS && !standalone) btn.hidden=false; // iOS 不觸發事件，仍給引導
+  btn.addEventListener('click',async()=>{
+    if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;btn.hidden=true;}
+    else if(isiOS){alert('在 iPhone / iPad 安裝：\n點畫面下方的「分享」鈕 → 選「加入主畫面」。');}
+    else{alert('若未出現安裝提示，請用瀏覽器選單的「安裝 / 加入主畫面」。');}
+  });
+  window.addEventListener('appinstalled',()=>{btn.hidden=true;});
+})();
+</script>
+</body>
+</html>
